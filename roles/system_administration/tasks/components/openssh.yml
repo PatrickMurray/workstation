@@ -32,6 +32,24 @@
     enabled: True
 
 
+- name: Create ~/.config/environment.d directory
+  file:
+    path: ~/.config/environment.d
+    state: directory
+    mode: 0755
+  become: True
+  become_user: "{{ user.name }}"
+
+
+- name: Configure SSH_ASKPASS for gcr-ssh-agent GNOME keyring integration
+  copy:
+    src: files/ssh/environment.d/ssh-askpass.conf
+    dest: ~/.config/environment.d/ssh-askpass.conf
+    mode: 0644
+  become: True
+  become_user: "{{ user.name }}"
+
+
 - name: Add Workstation 2026-05-02 SSH private key
   copy:
     src: files/ssh/id-ed25519-workstation-2026-05-02
