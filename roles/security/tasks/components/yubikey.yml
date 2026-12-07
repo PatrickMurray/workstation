@@ -21,16 +21,25 @@
   copy:
     src: yubico/u2f-required
     dest: /etc/pam.d/u2f-required
+    owner: root
+    group: root
+    mode: "0644"
 
 
 - name: Configure /etc/pam.d/u2f-sufficient
   copy:
     src: yubico/u2f-sufficient
     dest: /etc/pam.d/u2f-sufficient
+    owner: root
+    group: root
+    mode: "0644"
 
 
 - name: Configure /etc/u2f_mappings
   template:
     src: yubico/u2f_keys.j2
     dest: /etc/u2f_mappings
+    owner: root
+    group: root
+    mode: "0600"
   become: True

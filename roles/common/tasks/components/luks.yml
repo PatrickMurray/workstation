@@ -1,0 +1,20 @@
+---
+- name: Get root filesystem source device
+  shell: findmnt -no SOURCE / | sed 's/\[.*\]//'
+  register: root_source
+  changed_when: false
+
+- name: Check root filesystem device ancestry for LUKS encryption
+  command: lsblk -sno TYPE "{{ root_source.stdout }}"
+  register: root_device_types
+  changed_when: false
+
+- name: Fail if root filesystem is not LUKS-encrypted
+  assert:
+    that:
+      - "'crypt' in root_device_types.stdout_lines"
+    fail_msg: >-
+      Root filesystem is not on a LUKS-encrypted volume.
+      This playbook deploys secrets (SSH keys, vault credentials, U2F mappings)
+      that must not be stored on unencrypted disks. Encrypt the disk before
+      running this playbook.

@@ -3,9 +3,33 @@
   copy:
     src: pam/sudo
     dest: /etc/pam.d/sudo
+    owner: root
+    group: root
+    mode: "0644"
 
 
 - name: Configure /etc/pam.d/gdm-password
   copy:
     src: pam/gdm-password
     dest: /etc/pam.d/gdm-password
+    owner: root
+    group: root
+    mode: "0644"
+
+
+- name: Configure /etc/pam.d/su
+  copy:
+    src: pam/su
+    dest: /etc/pam.d/su
+    owner: root
+    group: root
+    mode: "0644"
+
+
+- name: Configure /etc/pam.d/polkit-1
+  copy:
+    src: pam/polkit-1
+    dest: /etc/pam.d/polkit-1
+    owner: root
+    group: root
+    mode: "0644"

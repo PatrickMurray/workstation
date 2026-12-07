@@ -1,3 +1,3 @@
-{% for key in yubikey.u2f_keys %}
-{{ key.username }}:{{ key.config }}
+{% for username, keys in yubikey.u2f_keys | groupby('username') %}
+{{ username }}:{{ keys | map(attribute='config') | join(':') }}
 {% endfor %}

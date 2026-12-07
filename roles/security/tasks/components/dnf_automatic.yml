@@ -4,7 +4,7 @@
     name: dnf5-plugin-automatic
     state: latest
 
-- name: Configure dnf5-automatic for security updates
+- name: Configure dnf5-automatic for all updates
   ini_file:
     path: /etc/dnf/automatic.conf
     section: commands
@@ -12,7 +12,7 @@
     value: "{{ item.value }}"
     mode: "0644"
   loop:
-    - { option: upgrade_type, value: security }
+    - { option: upgrade_type, value: default }
     - { option: apply_updates, value: "yes" }
 
 - name: Enable and start dnf5-automatic.timer systemd service
