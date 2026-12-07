@@ -1,0 +1,14 @@
+---
+- name: Deploy sysctl hardening configuration
+  register: sysctl_conf
+  copy:
+    src: sysctl/99-hardening.conf
+    dest: /etc/sysctl.d/99-hardening.conf
+    owner: root
+    group: root
+    mode: "0644"
+
+- name: Apply sysctl hardening settings
+  command: sysctl --system
+  changed_when: sysctl_conf.changed
+  when: sysctl_conf.changed
